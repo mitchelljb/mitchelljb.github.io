@@ -6,11 +6,19 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Solid navigation bar after scrolling past the top of the hero
+  // In Day the hero is light, so the nav keeps its dark-on-light style there
+  // too; .at-top only makes its bar transparent at the very top.
   function onScroll() {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
+    var top = window.scrollY <= 40;
+    var day = document.documentElement.dataset.theme !== 'night';
+    nav.classList.toggle('scrolled', !top || day);
+    nav.classList.toggle('at-top', top);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  if ('MutationObserver' in window) {
+    new MutationObserver(onScroll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
 
   // Mobile menu
   function setMenu(open) {
@@ -45,12 +53,14 @@
   }
   var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
   function updateSpy() {
-    var mid = window.innerHeight / 2, id = '';
-    sections.forEach(function (s) {
+    var mid = window.innerHeight / 2, id = '', screen = 0;
+    sections.forEach(function (s, i) {
       var r = s.getBoundingClientRect();
-      if (r.top <= mid && r.bottom > mid) id = s.id;
+      if (r.top <= mid && r.bottom > mid) { id = s.id; screen = i; }
     });
     setActive(owner[id] || id);
+    // The spotlight backdrop (main.css) moves its glows per section
+    if (document.documentElement.dataset.screen !== String(screen)) document.documentElement.dataset.screen = screen;
   }
   window.addEventListener('scroll', updateSpy, { passive: true });
   window.addEventListener('resize', updateSpy);

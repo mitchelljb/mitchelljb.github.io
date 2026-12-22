@@ -209,7 +209,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--ink); line-height: 1.2;
 .focus-card p { font-size: 0.92rem; color: var(--muted); }
 
 /* ---------- Experience ---------- */
-.experience { background: linear-gradient(180deg, var(--bg) 0%, #f3eefc 100%); }
+.experience { background: transparent; }
 .timeline { position: relative; max-width: 54rem; margin-inline: auto; padding-left: 2.75rem; }
 .timeline::before { content: ""; position: absolute; left: 0.6rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: linear-gradient(180deg, var(--violet), #d8ccf5 30%, #e9e3f7); }
 .job { position: relative; }
@@ -530,7 +530,7 @@ html:not(.js) .to-top-ring { display: none; }
 /* =========================================================
    Recommendations
    ========================================================= */
-.recommendations { padding-top: 1.5rem; background: linear-gradient(180deg, #f3eefc 0%, var(--bg) 100%); }
+.recommendations { padding-top: 1.5rem; }
 .section-sub { margin: 0.9rem auto 0; max-width: 40rem; color: var(--muted); }
 
 .reco { display: grid; grid-template-columns: 21rem 1fr; gap: 1.5rem; align-items: stretch; }
@@ -1015,8 +1015,6 @@ html[data-theme="night"] .timeline::before { background: linear-gradient(180deg,
 html[data-theme="night"] .job-current::before { background: #7c3aed; border-color: #4a3a85; }
 
 /* section backgrounds */
-html[data-theme="night"] .experience { background: linear-gradient(180deg, var(--bg) 0%, #150c2f 100%); }
-html[data-theme="night"] .recommendations { background: linear-gradient(180deg, #150c2f 0%, var(--bg) 100%); }
 html[data-theme="night"] .reco-tab:hover { background: rgba(255, 255, 255, 0.05); }
 html[data-theme="night"] .talk-tab { background: rgba(255, 255, 255, 0.03); }
 html[data-theme="night"] .talk-tab:hover,
@@ -1037,3 +1035,94 @@ html[data-theme="night"] .tv-ok { background: rgba(34, 197, 94, 0.16); color: #4
 html[data-theme="night"] .tv-stamp { border-color: #1a1038; }
 html[data-theme="night"] .pill { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
 html[data-theme="night"] .reco-note i { color: #70b5f9; }
+
+/* ---------- Spotlight backdrop ----------
+   One fixed layer behind the page with three soft glows. main.js sets
+   html[data-screen] to the index of the section in the middle of the screen;
+   each index moves the glows to a new spot. The hero and certifications have
+   their own dark backgrounds and cover the layer. */
+:root {
+  --spot-a: rgba(139, 92, 246, 0.40);
+  --spot-b: rgba(99, 102, 241, 0.30);
+  --spot-c: rgba(34, 211, 238, 0.24);
+  --ax: 80vw; --ay: 10vh; --bx: 10vw; --by: 90vh; --cx: 50vw; --cy: 120vh;
+}
+html[data-theme="night"] {
+  --spot-a: rgba(139, 92, 246, 0.55);
+  --spot-b: rgba(99, 102, 241, 0.45);
+  --spot-c: rgba(34, 211, 238, 0.24);
+}
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.backdrop i {
+  position: absolute; left: 0; top: 0; width: 80vmax; height: 80vmax; margin: -40vmax 0 0 -40vmax;
+  border-radius: 50%; will-change: transform;
+  transition: transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.backdrop i:nth-child(1) { background: radial-gradient(circle, var(--spot-a) 0%, transparent 62%); transform: translate3d(var(--ax), var(--ay), 0); }
+.backdrop i:nth-child(2) { background: radial-gradient(circle, var(--spot-b) 0%, transparent 62%); transform: translate3d(var(--bx), var(--by), 0); }
+.backdrop i:nth-child(3) { background: radial-gradient(circle, var(--spot-c) 0%, transparent 62%); transform: translate3d(var(--cx), var(--cy), 0); }
+html[data-screen="1"] { --ax: 85vw; --ay: 20vh; --bx: 5vw;  --by: 75vh; --cx: 45vw; --cy: 110vh; }
+html[data-screen="2"] { --ax: 15vw; --ay: 15vh; --bx: 90vw; --by: 70vh; --cx: 55vw; --cy: -10vh; }
+html[data-screen="3"] { --ax: 90vw; --ay: 85vh; --bx: 10vw; --by: 10vh; --cx: 60vw; --cy: 50vh; }
+html[data-screen="4"] { --ax: 20vw; --ay: 80vh; --bx: 75vw; --by: 5vh;  --cx: 95vw; --cy: 95vh; }
+html[data-screen="5"] { --ax: 60vw; --ay: 10vh; --bx: 0vw;  --by: 50vh; --cx: 30vw; --cy: 100vh; }
+html[data-screen="6"] { --ax: 85vw; --ay: 70vh; --bx: 20vw; --by: 15vh; --cx: 50vw; --cy: 110vh; }
+html[data-screen="7"] { --ax: 30vw; --ay: 20vh; --bx: 80vw; --by: 90vh; --cx: 5vw;  --cy: 60vh; }
+@media (prefers-reduced-motion: reduce) {
+  .backdrop i { transition: none; }
+}
+
+/* ---------- One continuous background per theme ----------
+   The hero and certifications drop their own dark blocks, so the spotlight
+   backdrop runs from top to bottom. Night keeps the light text; Day turns
+   these two sections light with dark text. "main > .hero" leaves the 404
+   page (main.hero) alone. main.js keeps the nav in its solid style in Day,
+   with .at-top making it transparent at the very top. */
+main > .hero, .certifications { background: transparent; }
+.nav.scrolled.at-top { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Day: hero */
+html:not([data-theme="night"]) main > .hero { color: var(--ink-soft); }
+html:not([data-theme="night"]) main > .hero::before {
+  background-image: linear-gradient(rgba(76, 29, 149, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(76, 29, 149, 0.06) 1px, transparent 1px);
+}
+html:not([data-theme="night"]) main > .hero .hero-glow { opacity: 0.5; }
+html:not([data-theme="night"]) .hero h1 { color: var(--ink); }
+html:not([data-theme="night"]) main > .hero .gradient-text { background-image: linear-gradient(90deg, #7c3aed 0%, #6d28d9 45%, #4f46e5 100%); }
+html:not([data-theme="night"]) main > .hero .hero-lead { color: var(--ink-soft); }
+html:not([data-theme="night"]) main > .hero .rotator { color: var(--ink); }
+html:not([data-theme="night"]) main > .hero .hero-sub { color: var(--muted); }
+html:not([data-theme="night"]) main > .hero .eyebrow { color: var(--violet-dark); background: rgba(255, 255, 255, 0.7); border-color: #d8ccf5; }
+html:not([data-theme="night"]) main > .hero .btn-ghost { color: var(--violet-dark); background: rgba(255, 255, 255, 0.7); border-color: #d8ccf5; }
+html:not([data-theme="night"]) main > .hero .btn-ghost:hover { background: #fff; }
+html:not([data-theme="night"]) main > .hero .socials a { color: var(--violet-dark); background: rgba(255, 255, 255, 0.7); border-color: #d8ccf5; }
+html:not([data-theme="night"]) main > .hero .socials a:hover { color: #fff; background: var(--violet); border-color: var(--violet); }
+html:not([data-theme="night"]) main > .hero .photo-frame { box-shadow: 0 30px 80px rgba(76, 29, 149, 0.28); }
+html:not([data-theme="night"]) .breadcrumb { color: var(--muted); }
+html:not([data-theme="night"]) .breadcrumb a { color: var(--violet-dark); }
+html:not([data-theme="night"]) .breadcrumb a:hover { color: var(--violet); }
+html:not([data-theme="night"]) .breadcrumb-sep { color: #b8aed6; }
+
+/* Day: certifications */
+html:not([data-theme="night"]) .certifications { color: var(--ink-soft); }
+html:not([data-theme="night"]) .certifications .certs-glow { opacity: 0.45; }
+html:not([data-theme="night"]) .certifications .section-title,
+html:not([data-theme="night"]) .recognition-title,
+html:not([data-theme="night"]) .cert h3,
+html:not([data-theme="night"]) .recognition strong,
+html:not([data-theme="night"]) .also-certified strong { color: var(--ink); }
+html:not([data-theme="night"]) .kicker-light { color: var(--violet); background: #f1eafe; }
+html:not([data-theme="night"]) .cert,
+html:not([data-theme="night"]) .recognition { background: rgba(255, 255, 255, 0.85); border-color: var(--line); box-shadow: var(--shadow-sm); }
+html:not([data-theme="night"]) .cert:hover,
+html:not([data-theme="night"]) .recognition:hover { background: #fff; border-color: #c4b5fd; }
+html:not([data-theme="night"]) .cert img { filter: drop-shadow(0 8px 14px rgba(76, 29, 149, 0.18)); }
+html:not([data-theme="night"]) .cert::after { background: linear-gradient(100deg, transparent, rgba(139, 92, 246, 0.08), transparent); }
+html:not([data-theme="night"]) .cert-level { color: var(--violet); }
+html:not([data-theme="night"]) .cert p,
+html:not([data-theme="night"]) .recognition span,
+html:not([data-theme="night"]) .also-certified { color: var(--muted); }
+html:not([data-theme="night"]) .cert-link { color: var(--violet-dark); }
+html:not([data-theme="night"]) .also-certified i { color: var(--violet); }
+html:not([data-theme="night"]) .also-certified .sep { color: #b8aed6; }
+html:not([data-theme="night"]) .certifications .btn-light { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35); }
