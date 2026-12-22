@@ -937,3 +937,103 @@ html:not(.js) .talk-dots, html:not(.js) .talk-progress { display: none; }
 /* Service pages scroll normally: no one-screen-per-section snapping */
 html:has(.hero-service) { scroll-snap-type: none; }
 main:has(.hero-service) > section.section { min-height: 0; display: block; padding: 5.5rem 0; }
+
+/* =========================================================
+   Day / Night theme (theme.js sets html[data-theme])
+   ========================================================= */
+.theme-toggle {
+  display: grid; place-items: center; flex: none; width: 2.15rem; height: 2.15rem; padding: 0; border-radius: 50%; cursor: pointer;
+  font-size: 0.95rem; color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.16); }
+.theme-toggle i { transition: transform 0.4s ease; }
+.theme-toggle:hover i { transform: rotate(-20deg); }
+.theme-toggle .fa-sun, html[data-theme="night"] .theme-toggle .fa-moon { display: none; }
+html[data-theme="night"] .theme-toggle .fa-sun { display: inline-block; }
+.nav.scrolled .theme-toggle { color: var(--ink-soft); border-color: var(--line); background: #f5f1fd; }
+.nav.scrolled .theme-toggle:hover { color: var(--violet-dark); }
+html:not(.js) .theme-toggle { display: none; }
+@media (max-width: 520px) {
+  .nav-inner { gap: 0.5rem; }
+  .signature { width: 11.5rem; }
+  .theme-toggle { width: 2rem; height: 2rem; font-size: 0.85rem; }
+}
+@media (max-width: 380px) { .signature { width: 9.5rem; } }
+
+html[data-theme="night"] {
+  color-scheme: dark;
+  --ink: #f3f0ff;
+  --ink-soft: #cfc8e8;
+  --muted: #a39bc6;
+  --bg: #0e0722;
+  --surface: #1a1038;
+  --line: #2f2357;
+  --violet: #a78bfa;
+  --violet-dark: #c4b5fd;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="night"] ::selection { background: #7c3aed; color: #fff; }
+
+/* navigation */
+html[data-theme="night"] .nav.scrolled { background: rgba(14, 7, 34, 0.86); }
+html[data-theme="night"] .nav.scrolled .signature { background: linear-gradient(90deg, #c4b5fd, #a5b4fc); }
+html[data-theme="night"] .nav.scrolled .lang-switch,
+html[data-theme="night"] .nav.scrolled .theme-toggle { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="night"] .lang-switch a[aria-current] { color: #5b21b6; }
+html[data-theme="night"] .nav.scrolled .lang-switch a[aria-current] { color: #fff; }
+@media (max-width: 1180px) {
+  html[data-theme="night"] .nav-links { background: var(--surface); border: 1px solid var(--line); }
+  html[data-theme="night"] .nav-links a:hover { background: rgba(255, 255, 255, 0.06); }
+}
+
+/* soft violet tints that were near-white */
+html[data-theme="night"] .section-kicker,
+html[data-theme="night"] .focus-icon,
+html[data-theme="night"] .job-logo,
+html[data-theme="night"] .reco-num,
+html[data-theme="night"] .talk-icon,
+html[data-theme="night"] .tv-pill,
+html[data-theme="night"] .tv-chips span { background: rgba(167, 139, 250, 0.14); }
+html[data-theme="night"] .job-current .job-logo,
+html[data-theme="night"] .reco-tab.is-active .reco-num,
+html[data-theme="night"] .talk-tab.is-active .talk-icon { background: var(--grad); }
+html[data-theme="night"] .footer .socials a { background: rgba(167, 139, 250, 0.12); border-color: var(--line); }
+html[data-theme="night"] .socials a:hover,
+html[data-theme="night"] .footer .socials a:hover { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+
+/* borders and lines */
+html[data-theme="night"] .btn-outline,
+html[data-theme="night"] .focus-card:hover,
+html[data-theme="night"] .help-card:hover,
+html[data-theme="night"] .job-current .job-card,
+html[data-theme="night"] .talk-tab.is-active { border-color: #4a3a85; }
+html[data-theme="night"] .btn-outline:hover { border-color: var(--violet); }
+html[data-theme="night"] .timeline::before { background: linear-gradient(180deg, var(--violet), #4a3a85 30%, #2f2357); }
+html[data-theme="night"] .job-current::before { background: #7c3aed; border-color: #4a3a85; }
+
+/* section backgrounds */
+html[data-theme="night"] .experience { background: linear-gradient(180deg, var(--bg) 0%, #150c2f 100%); }
+html[data-theme="night"] .recommendations { background: linear-gradient(180deg, #150c2f 0%, var(--bg) 100%); }
+html[data-theme="night"] .reco-tab:hover { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="night"] .talk-tab { background: rgba(255, 255, 255, 0.03); }
+html[data-theme="night"] .talk-tab:hover,
+html[data-theme="night"] .talk-tab.is-active { background: var(--surface); }
+
+/* white elements that keep dark text on purpose */
+html[data-theme="night"] .btn-light,
+html[data-theme="night"] .reco-org { color: #5b21b6; }
+
+/* white cards with dark text: make them dark cards */
+html[data-theme="night"] .float-card,
+html[data-theme="night"] .talk-visual { background: rgba(26, 16, 56, 0.96); border: 1px solid var(--line); }
+html[data-theme="night"] .float-card .call-badge { border-color: #1a1038; }
+html[data-theme="night"] .tv-agenda li,
+html[data-theme="night"] .tv-person { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="night"] .tv-agenda .now { background: rgba(167, 139, 250, 0.2); }
+html[data-theme="night"] .tv-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+html[data-theme="night"] .tv-stamp { border-color: #1a1038; }
+html[data-theme="night"] .pill { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+html[data-theme="night"] .reco-note i { color: #70b5f9; }
